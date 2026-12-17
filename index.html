@@ -1,0 +1,723 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#071a33">
+<title>Balance Autopilot — Chase UK Product Case</title>
+<style>
+:root {
+  --navy:#071a33;
+  --blue:#117aca;
+  --blue-dark:#075a97;
+  --cyan:#38bdf8;
+  --bg:#f7f9fc;
+  --white:#ffffff;
+  --ink:#172033;
+  --slate:#5f6b7a;
+  --muted:#8b95a3;
+  --border:#dde3ea;
+  --pale-blue:#eaf5fc;
+  --pale-cyan:#f0f9fd;
+  --pale-violet:#f2efff;
+  --violet:#7567bd;
+  --green:#16836b;
+  --pale-green:#e8f5f1;
+  --amber:#d98a18;
+  --pale-amber:#fff4df;
+  --red:#c94a53;
+  --pale-red:#fcebed;
+  --shadow:0 12px 34px rgba(7,26,51,.075);
+}
+* { box-sizing:border-box; }
+html,body { margin:0; width:100%; height:100%; overflow:hidden; background:var(--bg); color:var(--ink); font-family:Inter,"Segoe UI",Arial,sans-serif; }
+button { font:inherit; }
+#deck { display:flex; width:100vw; height:100dvh; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; scroll-behavior:smooth; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+#deck::-webkit-scrollbar { display:none; }
+.slide { position:relative; flex:0 0 100vw; width:100vw; height:100dvh; min-height:620px; scroll-snap-align:start; scroll-snap-stop:always; overflow-y:auto; background:var(--bg); }
+.slide:nth-child(2n) { background:#fbfcfe; }
+.slide-inner { width:min(1600px,100%); min-height:100%; margin:0 auto; padding:clamp(30px,4vw,62px) clamp(26px,5vw,82px) 98px; display:flex; flex-direction:column; gap:20px; }
+.topline { display:flex; align-items:center; justify-content:space-between; gap:20px; color:var(--slate); font-size:12px; letter-spacing:.13em; text-transform:uppercase; font-weight:750; }
+.topline .brand { color:var(--blue-dark); display:flex; gap:10px; align-items:center; }
+.brand-mark { width:9px; height:9px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 4px rgba(17,122,202,.1); }
+.page-no { color:#8591a0; letter-spacing:.08em; white-space:nowrap; }
+.header { display:grid; grid-template-columns:1fr; gap:8px; }
+.title { margin:0; color:var(--navy); font-size:clamp(34px,3.15vw,49px); line-height:1.06; font-weight:760; letter-spacing:-.035em; max-width:1240px; }
+.subtitle { margin:0; color:var(--slate); font-size:clamp(16px,1.48vw,22px); line-height:1.42; max-width:1100px; }
+.body { flex:1; min-height:0; }
+.takeaway { margin-top:auto; min-height:55px; display:flex; align-items:center; gap:14px; background:var(--white); border:1px solid var(--border); border-left:4px solid var(--blue); border-radius:0 12px 12px 0; padding:12px 18px; box-shadow:0 3px 10px rgba(7,26,51,.025); font-size:clamp(14px,1.15vw,17px); line-height:1.35; color:var(--navy); font-weight:650; }
+.takeaway .label { color:var(--blue-dark); font-size:10px; line-height:1.2; letter-spacing:.13em; text-transform:uppercase; font-weight:800; flex:0 0 auto; }
+.eyebrow { color:var(--blue-dark); font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-weight:800; }
+.card { background:var(--white); border:1px solid var(--border); border-radius:16px; padding:20px; box-shadow:var(--shadow); }
+.card.soft { background:var(--pale-blue); border-color:#d8edf9; box-shadow:none; }
+.card.violet { background:var(--pale-violet); border-color:#e6e0fb; box-shadow:none; }
+.kicker { font-size:11px; line-height:1.25; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--blue-dark); }
+.muted { color:var(--slate); }
+.small { font-size:12px; color:var(--slate); line-height:1.45; }
+.pill { display:inline-flex; align-items:center; gap:7px; padding:7px 11px; border:1px solid var(--border); border-radius:8px; background:var(--white); color:var(--slate); font-size:12px; font-weight:650; }
+.pill.blue { background:var(--pale-blue); border-color:#d5eafa; color:var(--blue-dark); }
+.pill.violet { background:var(--pale-violet); border-color:#e6e0fb; color:#5e52a3; }
+.pill.green { background:var(--pale-green); border-color:#d2eae2; color:#126c59; }
+.rule { height:1px; background:var(--border); }
+/* Slide 1 */
+.mission-layout { display:grid; grid-template-columns:1fr; gap:18px; height:100%; }
+.mission-quote { display:flex; align-items:center; gap:16px; padding:14px 18px; border-radius:12px; background:var(--navy); color:var(--white); font-size:clamp(18px,1.65vw,25px); font-weight:650; line-height:1.3; letter-spacing:-.015em; }
+.mission-quote span { color:#8ed8ff; font-size:32px; font-family:Georgia,serif; line-height:.8; }
+.pillars { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+.pillar { position:relative; min-height:154px; padding:19px 21px 17px; background:var(--white); border:1px solid var(--border); border-radius:14px; box-shadow:0 5px 18px rgba(7,26,51,.035); }
+.pillar:before { content:""; position:absolute; left:20px; top:0; width:36px; height:3px; background:var(--blue); border-radius:0 0 3px 3px; }
+.pillar:nth-child(2):before { background:var(--cyan); }
+.pillar:nth-child(3):before { background:#55a8d6; }
+.pillar .name { display:flex; align-items:center; gap:10px; margin:5px 0 12px; color:var(--navy); font-size:20px; font-weight:780; }
+.pillar .num { display:grid; place-items:center; width:26px; height:26px; border-radius:8px; color:var(--blue-dark); background:var(--pale-blue); font-size:12px; }
+.pillar .claim { color:var(--ink); font-size:16px; font-weight:650; line-height:1.3; }
+.pillar .signals { margin-top:9px; color:var(--slate); font-size:13px; line-height:1.35; }
+.foundation { display:flex; align-items:center; justify-content:space-between; gap:20px; border:1px solid #d9eaf5; background:#f0f8fd; border-radius:12px; padding:14px 18px; }
+.foundation strong { color:var(--navy); font-size:14px; }
+.foundation .items { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+.scope-line { display:flex; gap:8px; align-items:center; color:var(--slate); font-size:12px; flex-wrap:wrap; }
+/* Slide 2 */
+.segment-layout { display:grid; grid-template-columns:minmax(0,1.8fr) minmax(280px,.95fr); gap:28px; align-items:stretch; height:100%; }
+.matrix-wrap { position:relative; padding:12px 12px 44px 64px; min-height:360px; }
+.matrix { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; height:100%; min-height:365px; border:1px solid var(--border); border-radius:14px; overflow:hidden; background:var(--white); }
+.quad { position:relative; padding:18px 20px; display:flex; flex-direction:column; justify-content:space-between; border-right:1px solid var(--border); border-bottom:1px solid var(--border); }
+.quad:nth-child(2),.quad:nth-child(4) { border-right:0; }
+.quad:nth-child(3),.quad:nth-child(4) { border-bottom:0; }
+.quad .qtitle { color:#687486; font-size:15px; font-weight:720; }
+.quad .qsub { color:#8b95a3; font-size:12px; line-height:1.35; margin-top:7px; max-width:245px; }
+.quad .qchip { align-self:flex-start; border:1px solid #e3e7ed; color:#6c7786; background:#f9fafc; padding:5px 8px; border-radius:7px; font-size:10px; letter-spacing:.07em; text-transform:uppercase; }
+.quad.target { background:linear-gradient(135deg,#eaf5fc,#f5fbff); box-shadow:inset 0 0 0 2px var(--blue); z-index:1; }
+.quad.target .qtitle { color:var(--navy); font-size:18px; }
+.quad.target .qchip { background:var(--blue); color:white; border-color:var(--blue); }
+.axis-x { position:absolute; left:64px; right:12px; bottom:5px; display:flex; align-items:center; justify-content:space-between; color:var(--slate); font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+.axis-x:before { content:""; position:absolute; top:-12px; left:8px; right:8px; border-top:1px solid #aeb7c2; }
+.axis-x:after { content:""; position:absolute; top:-16px; right:5px; width:8px; height:8px; border-top:1px solid #aeb7c2; border-right:1px solid #aeb7c2; transform:rotate(45deg); }
+.axis-x strong { position:absolute; left:50%; top:-34px; transform:translateX(-50%); color:var(--slate); font-size:10px; white-space:nowrap; }
+.axis-y { position:absolute; left:4px; top:50%; transform:translateY(-50%) rotate(180deg); writing-mode:vertical-rl; color:var(--slate); font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; }
+.axis-y-level { position:absolute; left:34px; color:var(--slate); font-size:10px; font-weight:750; letter-spacing:.05em; text-transform:uppercase; }
+.axis-y-high { top:14px; }
+.axis-y-low { bottom:48px; }
+.matrix-rationale { display:flex; flex-direction:column; gap:12px; }
+.matrix-rationale .heading { color:var(--navy); font-size:20px; font-weight:760; line-height:1.2; }
+.reason { display:flex; gap:11px; align-items:flex-start; padding:12px 13px; border:1px solid var(--border); background:white; border-radius:11px; font-size:14px; line-height:1.3; color:var(--ink); }
+.check { flex:0 0 20px; height:20px; display:grid; place-items:center; color:var(--blue-dark); background:var(--pale-blue); border-radius:6px; font-size:12px; font-weight:850; }
+/* Slide 3 */
+.emma-layout { display:grid; grid-template-columns:minmax(220px,.74fr) minmax(0,2fr); grid-template-rows:1fr auto; gap:16px 20px; height:100%; }
+.emma-card { position:relative; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; padding:16px; background:linear-gradient(155deg,#f2efff 0%,#edf6fb 100%); border:1px solid #e2e7f0; border-radius:16px; min-height:320px; }
+.emma-art { width:96%; height:auto; max-height:225px; display:block; margin:auto; }
+.persona-name { color:var(--navy); font-size:20px; font-weight:780; margin-top:5px; }
+.persona-meta { color:var(--slate); font-size:12px; line-height:1.4; }
+.persona-tag { align-self:flex-start; margin-top:8px; }
+.accounts-area { display:flex; flex-direction:column; gap:12px; }
+.account-head { display:flex; align-items:baseline; justify-content:space-between; gap:16px; }
+.account-head h3 { margin:0; color:var(--navy); font-size:19px; }
+.account-head span { font-size:12px; color:#665b9e; font-weight:750; }
+.accounts { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+.account { background:white; border:1px solid var(--border); border-radius:13px; padding:14px; min-height:108px; position:relative; overflow:hidden; }
+.account:before { content:""; position:absolute; left:0; top:0; bottom:0; width:4px; background:#9a8bbc; }
+.account.saver:before { background:#55b7df; }
+.account.chase:before { background:var(--blue); }
+.account .account-name { font-size:12px; font-weight:750; color:var(--slate); }
+.account .balance { margin:6px 0 3px; color:var(--navy); font-size:27px; font-weight:780; letter-spacing:-.04em; }
+.account .role { color:var(--muted); font-size:11px; }
+.total-liquidity { margin-left:auto; display:flex; gap:10px; align-items:center; padding:10px 13px; background:var(--pale-blue); color:var(--blue-dark); border-radius:10px; font-size:12px; font-weight:750; }
+.core-tension { display:flex; align-items:center; gap:10px; padding:12px 15px; background:white; border:1px solid var(--border); border-radius:12px; font-size:14px; line-height:1.35; }
+.core-tension strong { color:var(--navy); }
+.emma-quote { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:10px; padding:10px 13px; background:var(--pale-violet); border:1px solid #e6e0fb; border-radius:11px; color:var(--navy); font-size:12px; line-height:1.35; }
+.emma-quote .quote-label { color:#5e52a3; font-size:9px; line-height:1.25; font-weight:800; letter-spacing:.07em; text-transform:uppercase; }
+.mini-loop { grid-column:1/-1; display:flex; align-items:center; justify-content:space-between; gap:6px; padding:11px 15px; background:#fff; border:1px solid var(--border); border-radius:12px; }
+.loop-step { flex:1; text-align:center; color:#4e5a6a; font-size:12px; font-weight:700; }
+.loop-arrow { color:var(--blue); font-weight:800; }
+.loop-return { color:var(--blue-dark); font-size:11px; font-weight:760; white-space:nowrap; }
+/* Slide 4 */
+.product-layout { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(180px,.8fr) minmax(0,1fr); gap:16px; align-items:stretch; height:100%; }
+.product-panel { display:flex; flex-direction:column; gap:12px; min-height:0; }
+.product-panel .panel-title { display:flex; align-items:center; gap:9px; color:var(--navy); font-size:16px; font-weight:780; }
+.step-number { display:grid; place-items:center; flex:0 0 25px; height:25px; border-radius:8px; background:var(--pale-blue); color:var(--blue-dark); font-size:12px; font-weight:850; }
+.settings-card { background:white; border:1px solid var(--border); border-radius:14px; padding:15px; display:grid; gap:10px; box-shadow:var(--shadow); }
+.setting-row { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-bottom:8px; border-bottom:1px solid #eef1f5; font-size:12px; color:var(--slate); }
+.setting-row:last-child { border:0; padding:0; }
+.setting-row strong { color:var(--navy); font-size:13px; text-align:right; }
+.source-order { display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+.source-chip { display:inline-flex; align-items:center; padding:6px 8px; border-radius:7px; background:var(--pale-blue); color:var(--blue-dark); font-size:11px; font-weight:700; }
+.flow-panel { border-radius:14px; background:var(--navy); color:white; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:17px; gap:9px; position:relative; overflow:hidden; }
+.flow-panel:before { content:""; position:absolute; width:220px; height:220px; border-radius:50%; border:1px solid rgba(142,216,255,.15); top:-120px; right:-75px; }
+.flow-small { color:#b8c5d4; font-size:10px; letter-spacing:.1em; text-transform:uppercase; font-weight:750; }
+.flow-balance { font-size:36px; font-weight:800; letter-spacing:-.04em; }
+.flow-arrow { color:#8ed8ff; font-size:19px; line-height:1; }
+.flow-result { font-size:15px; color:white; font-weight:700; }
+.flow-calc { color:#d4e2ef; font-size:12px; line-height:1.35; }
+.source-split { width:100%; display:grid; gap:6px; margin:3px 0; }
+.source-split div { display:flex; justify-content:space-between; padding:7px 9px; background:rgba(255,255,255,.08); border-radius:7px; font-size:11px; }
+.receipt { background:white; border:1px solid var(--border); border-radius:14px; padding:17px; box-shadow:var(--shadow); display:flex; flex-direction:column; gap:10px; }
+.receipt-brand { display:flex; align-items:center; gap:8px; color:var(--navy); font-size:13px; font-weight:780; }
+.receipt-check { display:grid; place-items:center; width:23px; height:23px; color:var(--green); background:var(--pale-green); border-radius:50%; font-size:13px; }
+.receipt-amount { color:var(--navy); font-size:30px; font-weight:800; letter-spacing:-.04em; }
+.receipt-line { display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--slate); font-size:12px; padding-bottom:8px; border-bottom:1px solid #eef1f5; }
+.receipt-line strong { color:var(--ink); }
+.receipt-balance { margin-top:auto; padding:10px; border-radius:9px; background:var(--pale-blue); display:flex; justify-content:space-between; align-items:center; color:var(--blue-dark); font-size:12px; font-weight:750; }
+.receipt-actions { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:2px; color:var(--blue-dark); font-size:11px; font-weight:750; }
+.receipt-actions span { text-decoration:underline; text-decoration-color:#a9d1eb; text-underline-offset:3px; }
+/* Slide 5 */
+.compare-layout { display:grid; grid-template-columns:1fr 1fr; gap:18px; height:100%; }
+.compare-panel { padding:17px 18px; border-radius:16px; border:1px solid var(--border); display:flex; flex-direction:column; gap:13px; min-height:0; background:#fff; }
+.compare-panel.before { background:#f4f6f9; }
+.compare-panel.after { background:linear-gradient(145deg,#f0f8fd,#fff 90%); border-color:#cfe5f4; }
+.compare-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.compare-heading h3 { margin:0; color:var(--navy); font-size:18px; }
+.compare-heading .state { color:#6f7a88; font-size:10px; letter-spacing:.1em; font-weight:800; text-transform:uppercase; }
+.compare-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; flex:1; align-items:stretch; }
+.compare-step { background:white; border:1px solid #e5e9ef; border-radius:10px; padding:11px 9px; display:flex; flex-direction:column; justify-content:space-between; gap:8px; }
+.after .compare-step { border-color:#d8eaf5; }
+.compare-step .n { color:#93a0af; font-size:10px; font-weight:800; }
+.compare-step .t { color:var(--ink); font-size:12px; font-weight:700; line-height:1.3; }
+.compare-step .d { color:var(--slate); font-size:10px; line-height:1.3; }
+.compare-bottom { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:10px 12px; border-radius:10px; background:rgba(255,255,255,.78); color:var(--navy); font-size:12px; line-height:1.3; }
+.compare-bottom strong { color:var(--blue-dark); }
+.compare-quote { grid-column:1/-1; display:flex; justify-content:space-between; align-items:center; gap:16px; padding:10px 15px; color:var(--slate); font-size:12px; }
+.compare-quote strong { color:var(--navy); }
+/* Slide 6 */
+.brief-layout { display:grid; grid-template-columns:repeat(12,1fr); gap:12px; align-content:start; }
+.brief-card { background:white; border:1px solid var(--border); border-radius:12px; padding:13px 15px; min-height:98px; }
+.brief-card h3 { margin:0 0 7px; display:flex; align-items:center; gap:8px; color:var(--blue-dark); font-size:11px; letter-spacing:.1em; text-transform:uppercase; }
+.brief-card p { margin:0; color:var(--ink); font-size:13px; line-height:1.35; }
+.brief-card .strong { font-weight:750; color:var(--navy); }
+.brief-card.target-user { grid-column:span 4; }
+.brief-card.problem { grid-column:span 4; }
+.brief-card.objective { grid-column:span 4; }
+.brief-card.core { grid-column:span 7; }
+.brief-card.feedback { grid-column:span 5; }
+.brief-card.trust { grid-column:span 5; }
+.brief-card.principles { grid-column:span 7; min-height:88px; }
+.brief-card.criteria { grid-column:span 12; min-height:88px; }
+.criteria-list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.criteria-list div { padding-left:9px; border-left:2px solid var(--blue); color:var(--slate); font-size:12px; line-height:1.3; }
+.criteria-list strong { display:block; color:var(--navy); font-size:13px; margin-bottom:3px; }
+.criteria-note { margin-top:7px; color:var(--slate); font-size:10px; line-height:1.3; }
+.flow-chips { display:flex; align-items:center; gap:5px; flex-wrap:wrap; margin-top:7px; }
+.flow-chip { padding:5px 7px; border-radius:6px; background:var(--pale-blue); color:var(--blue-dark); font-size:10px; font-weight:720; }
+.flow-chip.arrow { padding:0; background:transparent; color:#98a3b1; }
+.principle-list { display:flex; flex-wrap:wrap; gap:6px; }
+.principle-list span { padding:6px 8px; border:1px solid #e0e6ee; border-radius:7px; background:#fafcff; color:#344256; font-size:11px; font-weight:700; }
+/* Slide 7 */
+.metrics-layout { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(270px,.85fr); gap:18px; height:100%; }
+.metric-tree { display:flex; flex-direction:column; gap:11px; }
+.primary-metric { padding:14px 17px; background:var(--navy); color:white; border-radius:12px; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+.primary-metric span { font-size:11px; color:#b9c8d8; letter-spacing:.1em; text-transform:uppercase; font-weight:750; }
+.primary-metric strong { font-size:19px; }
+.mission-metrics { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; flex:1; }
+.metric-column { padding:13px; background:white; border:1px solid var(--border); border-radius:12px; display:flex; flex-direction:column; gap:9px; }
+.metric-column h3 { margin:0; font-size:15px; color:var(--blue-dark); }
+.metric-column .metric-main { color:var(--navy); font-size:12px; font-weight:760; line-height:1.35; }
+.metric-column ul { margin:0; padding-left:16px; color:var(--slate); font-size:11px; line-height:1.45; }
+.source-measure { padding:10px 12px; background:var(--pale-blue); color:var(--blue-dark); border-radius:9px; font-size:11px; line-height:1.35; font-weight:700; }
+.guardrail-strip { display:flex; flex-direction:column; gap:7px; padding:9px 11px; border:1px solid #f3dfba; background:var(--pale-amber); color:#77531b; border-radius:9px; }
+.guardrail-strip strong { color:#744a0d; font-size:10px; letter-spacing:.08em; text-transform:uppercase; }
+.guardrail-items { display:flex; flex-wrap:wrap; gap:6px; }
+.guardrail-items span { padding:5px 7px; border:1px solid #efdbb5; border-radius:6px; background:rgba(255,255,255,.6); font-size:9px; line-height:1.2; font-weight:700; }
+.pilot-card { background:white; border:1px solid var(--border); border-radius:14px; padding:17px; display:flex; flex-direction:column; gap:11px; }
+.pilot-card h3 { margin:0; color:var(--navy); font-size:17px; }
+.pilot-timeline { display:grid; gap:8px; }
+.pilot-step { display:grid; grid-template-columns:24px 1fr; gap:9px; align-items:start; }
+.pilot-step .dot { width:20px; height:20px; border-radius:7px; display:grid; place-items:center; background:var(--pale-blue); color:var(--blue-dark); font-size:10px; font-weight:800; }
+.pilot-step strong { display:block; color:var(--navy); font-size:12px; }
+.pilot-step span { display:block; margin-top:2px; color:var(--slate); font-size:10px; line-height:1.3; }
+.test-box { margin-top:auto; padding:10px 11px; border:1px solid #d6e7f3; background:#f4fafe; border-radius:9px; color:#285a7e; font-size:11px; line-height:1.35; }
+/* Slide 8 */
+.risk-layout { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:18px; height:100%; }
+.risk-stack { display:grid; grid-template-columns:1fr 1fr; gap:10px; align-content:start; }
+.risk-card { border:1px solid var(--border); background:white; border-radius:12px; padding:12px 13px; }
+.risk-card h3 { margin:0 0 6px; color:var(--navy); font-size:13px; }
+.risk-card p { margin:0; color:var(--slate); font-size:11px; line-height:1.35; }
+.risk-card .control { display:block; color:#315d77; margin-top:6px; font-weight:700; }
+.tradeoffs { grid-column:1/-1; display:flex; gap:7px; flex-wrap:wrap; margin-top:1px; }
+.tradeoff { padding:6px 8px; border-radius:7px; background:#f2f4f7; color:#596678; font-size:10px; font-weight:700; }
+.roadmap { display:flex; flex-direction:column; gap:12px; }
+.roadmap h3 { margin:0; color:var(--navy); font-size:17px; }
+.roadmap-track { position:relative; display:grid; gap:10px; }
+.roadmap-track:before { content:""; position:absolute; left:10px; top:10px; bottom:10px; width:2px; background:#d6e6f1; }
+.phase { position:relative; display:grid; grid-template-columns:22px 1fr; gap:10px; }
+.phase-dot { position:relative; z-index:1; width:21px; height:21px; border:4px solid white; border-radius:50%; background:var(--blue); box-shadow:0 0 0 1px #aad1e9; }
+.phase:nth-child(2) .phase-dot { background:#47a8d7; }
+.phase:nth-child(3) .phase-dot { background:var(--amber); box-shadow:0 0 0 1px #f1d39d; }
+.phase:nth-child(4) .phase-dot { background:var(--green); box-shadow:0 0 0 1px #b8e2d5; }
+.phase strong { display:block; color:var(--navy); font-size:12px; }
+.phase span { display:block; margin-top:2px; color:var(--slate); font-size:10px; line-height:1.35; }
+.phase .phase-gate { color:var(--blue-dark); font-weight:750; }
+.gate { padding:12px 13px; background:var(--navy); color:white; border-radius:10px; font-size:12px; font-weight:700; line-height:1.35; }
+.sources { margin-top:3px; color:#667384; font-size:12px; line-height:1.35; }
+/* Navigation */
+.nav { position:fixed; z-index:50; left:0; right:0; bottom:0; height:63px; display:flex; align-items:center; justify-content:center; gap:14px; padding:0 20px; background:rgba(255,255,255,.94); border-top:1px solid rgba(221,227,234,.9); backdrop-filter:blur(14px); }
+.nav-btn { width:35px; height:35px; border:1px solid var(--border); border-radius:10px; background:white; color:var(--navy); font-size:18px; display:grid; place-items:center; cursor:pointer; transition:background .15s,border-color .15s,transform .15s; }
+.nav-btn:hover { background:var(--pale-blue); border-color:#bdddf0; transform:translateY(-1px); }
+.nav-btn:focus-visible,.dot-btn:focus-visible { outline:3px solid rgba(56,189,248,.6); outline-offset:2px; }
+.nav-center { display:flex; align-items:center; gap:12px; width:min(540px,55vw); }
+.progress { flex:1; height:5px; border-radius:5px; background:#e8edf2; overflow:hidden; }
+.progress > span { display:block; height:100%; width:12.5%; border-radius:inherit; background:var(--blue); transition:width .25s ease; }
+.counter { min-width:42px; text-align:center; color:var(--slate); font-size:12px; font-weight:750; }
+.dots { display:flex; gap:5px; align-items:center; }
+.dot-btn { width:8px; height:8px; padding:0; border:0; border-radius:999px; background:#c7d0db; cursor:pointer; transition:width .2s,background .2s; }
+.dot-btn[aria-current="true"] { width:21px; background:var(--blue); }
+.live { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+@media (max-width:1050px) {
+ .slide-inner { padding:30px 34px 88px; gap:14px; }
+ .segment-layout { grid-template-columns:minmax(0,1.4fr) minmax(245px,.9fr); gap:16px; }
+ .product-layout { grid-template-columns:1fr .8fr 1fr; gap:10px; }
+ .card { padding:15px; }
+ .brief-card { padding:11px; }
+ .title { font-size:38px; }
+}
+@media (max-width:760px) {
+ .slide { min-height:580px; }
+ .slide-inner { padding:22px 18px 90px; gap:13px; }
+ .topline { font-size:9px; }
+ .title { font-size:31px; }
+ .subtitle { font-size:15px; }
+ .takeaway { font-size:12px; min-height:48px; padding:9px 11px; }
+ .takeaway .label { font-size:8px; }
+ .pillars { gap:7px; }
+ .pillar { min-height:150px; padding:14px 11px; }
+ .pillar .name { font-size:15px; gap:6px; }
+ .pillar .claim { font-size:12px; }
+ .pillar .signals { font-size:10px; }
+ .foundation { display:block; padding:11px; }
+ .foundation .items { justify-content:flex-start; margin-top:8px; }
+ .segment-layout { grid-template-columns:1fr; gap:10px; }
+ .matrix-wrap { min-height:290px; padding-left:45px; padding-bottom:37px; }
+ .matrix { min-height:275px; }
+ .quad { padding:11px; }
+ .quad .qtitle { font-size:12px; }
+ .quad.target .qtitle { font-size:13px; }
+ .quad .qsub { font-size:9px; }
+ .quad .qchip { font-size:8px; }
+ .axis-y { font-size:9px; }
+ .axis-x { left:45px; font-size:9px; }
+ .axis-x strong { top:-28px; font-size:8px; }
+ .matrix-rationale { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+ .matrix-rationale .heading { grid-column:1/-1; font-size:15px; }
+ .reason { font-size:10px; padding:8px; gap:6px; }
+ .check { flex-basis:16px; height:16px; font-size:9px; }
+ .emma-layout { grid-template-columns:1fr; grid-template-rows:auto auto auto; }
+ .emma-card { min-height:155px; display:grid; grid-template-columns:105px 1fr; align-items:center; gap:10px; padding:10px; }
+ .emma-art { max-height:145px; }
+ .accounts-area { gap:8px; }
+ .accounts { gap:6px; }
+ .account { min-height:88px; padding:9px; }
+ .account .balance { font-size:20px; }
+ .account .account-name,.account .role { font-size:9px; }
+ .account-head h3 { font-size:14px; }
+ .account-head span { font-size:9px; }
+ .core-tension { font-size:11px; padding:8px; }
+ .mini-loop { flex-wrap:wrap; padding:8px; }
+ .loop-step { font-size:9px; }
+ .loop-return { font-size:9px; }
+ .product-layout { grid-template-columns:1fr 1fr; gap:8px; }
+ .product-panel:nth-child(1) { grid-column:1; }
+ .product-panel:nth-child(2) { grid-column:2; }
+ .product-panel:nth-child(3) { grid-column:1/-1; }
+ .flow-panel { min-height:280px; }
+ .receipt { display:grid; grid-template-columns:1fr 1fr; gap:6px 10px; padding:10px; }
+ .receipt-brand { grid-column:1/-1; }
+ .receipt-amount { font-size:22px; }
+ .receipt-line { font-size:9px; }
+ .receipt-balance { grid-column:1/-1; }
+ .receipt-actions { grid-column:1/-1; font-size:9px; }
+ .settings-card { padding:10px; gap:7px; }
+ .setting-row { font-size:9px; }
+ .setting-row strong { font-size:10px; }
+ .source-chip { font-size:9px; }
+ .product-panel .panel-title { font-size:12px; }
+ .compare-layout { grid-template-columns:1fr; gap:8px; }
+ .compare-panel { padding:10px; gap:7px; }
+ .compare-panel.before,.compare-panel.after { min-height:220px; }
+ .compare-heading h3 { font-size:14px; }
+ .compare-steps { gap:5px; }
+ .compare-step { padding:7px 6px; gap:5px; }
+ .compare-step .t { font-size:10px; }
+ .compare-step .d { font-size:8px; }
+ .compare-bottom { font-size:9px; padding:7px; }
+ .compare-quote { font-size:9px; padding:4px 8px; }
+ .brief-layout { gap:7px; }
+ .brief-card { min-height:90px; padding:8px; }
+ .brief-card h3 { font-size:8px; margin-bottom:5px; }
+ .brief-card p { font-size:10px; }
+ .brief-card.target-user,.brief-card.problem,.brief-card.objective { grid-column:span 4; }
+ .brief-card.core { grid-column:span 7; }
+ .brief-card.feedback { grid-column:span 5; }
+ .brief-card.trust { grid-column:span 5; }
+ .brief-card.principles { grid-column:span 7; }
+ .brief-card.criteria { grid-column:span 12; }
+ .criteria-list { grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+ .criteria-list div { font-size:9px; padding-left:6px; }
+ .criteria-list strong { font-size:10px; }
+ .flow-chip { font-size:8px; padding:4px; }
+ .principle-list span { font-size:8px; padding:4px 5px; }
+ .metrics-layout { grid-template-columns:1fr; gap:8px; }
+ .metric-tree { gap:7px; }
+ .primary-metric { padding:9px; }
+ .primary-metric strong { font-size:14px; }
+ .primary-metric span { font-size:8px; }
+ .mission-metrics { gap:6px; }
+ .metric-column { padding:8px; gap:6px; }
+ .metric-column h3 { font-size:12px; }
+ .metric-column .metric-main { font-size:9px; }
+ .metric-column ul { font-size:8px; padding-left:13px; }
+ .source-measure { font-size:9px; padding:8px; }
+ .pilot-card { padding:10px; gap:7px; }
+ .pilot-card h3 { font-size:13px; }
+ .pilot-step { grid-template-columns:19px 1fr; gap:6px; }
+ .pilot-step .dot { width:17px; height:17px; font-size:8px; }
+ .pilot-step strong { font-size:10px; }
+ .pilot-step span { font-size:8px; }
+ .test-box { font-size:8px; padding:7px; }
+ .risk-layout { grid-template-columns:1fr; gap:8px; }
+ .risk-stack { gap:6px; }
+ .risk-card { padding:8px; }
+ .risk-card h3 { font-size:10px; }
+ .risk-card p { font-size:8px; }
+ .tradeoff { font-size:8px; padding:5px; }
+ .roadmap { gap:6px; }
+ .roadmap h3 { font-size:14px; }
+ .roadmap-track { grid-template-columns:repeat(4,1fr); gap:5px; }
+ .roadmap-track:before { left:5%; right:5%; top:9px; bottom:auto; width:auto; height:2px; }
+ .phase { display:block; padding-top:17px; }
+ .phase-dot { position:absolute; top:0; left:0; width:17px; height:17px; }
+ .phase strong { font-size:8px; }
+ .phase span { font-size:7px; }
+ .gate { font-size:9px; padding:8px; }
+ .sources { font-size:9px; }
+ .nav { height:55px; gap:7px; padding:0 10px; }
+ .nav-btn { width:30px; height:30px; }
+ .nav-center { width:min(440px,58vw); gap:6px; }
+ .dots { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+ #deck { scroll-behavior:auto; }
+ *,*::before,*::after { transition-duration:.01ms !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; }
+}
+@media print {
+ html,body { height:auto; overflow:visible; background:white; }
+ #deck { display:block; height:auto; overflow:visible; }
+ .slide { width:100%; height:auto; min-height:0; aspect-ratio:16/9; page-break-after:always; overflow:hidden; }
+ .nav { display:none; }
+ .slide-inner { padding:35px 48px; }
+}
+</style>
+</head>
+<body>
+<main id="deck" aria-label="Balance Autopilot case presentation">
+  <section class="slide" aria-labelledby="s1-title">
+    <div class="slide-inner">
+      <div class="topline"><span class="brand"><i class="brand-mark"></i>Chase UK · Product Case</span><span class="page-no">01 / 08</span></div>
+      <header class="header"><div class="eyebrow">Mission &amp; goal</div><h1 class="title" id="s1-title">Sustainable balance growth</h1><p class="subtitle">Balance growth is sustainable when it reflects a deeper, more valuable customer relationship.</p></header>
+      <div class="body mission-layout">
+        <div class="mission-quote"><span>“</span><div>Grow · Engage · Deepen — with customer confidence and control at the foundation.</div></div>
+        <div class="pillars">
+          <article class="pillar"><div class="name"><span class="num">01</span>Grow</div><div class="claim">More everyday liquidity in Chase</div><div class="signals">Everyday liquidity · payment usage · customer growth</div></article>
+          <article class="pillar"><div class="name"><span class="num">02</span>Engage</div><div class="claim">Useful, repeatable digital experiences</div><div class="signals">Meaningful activity · reduced customer effort · sustained use</div></article>
+          <article class="pillar"><div class="name"><span class="num">03</span>Deepen</div><div class="claim">From spending account to liquidity relationship</div><div class="signals">Salary · Direct Debits · broader product use</div></article>
+        </div>
+        <div class="foundation"><strong>Customer-value foundation</strong><div class="items"><span class="pill blue">Confidence Chase is ready</span><span class="pill">Less manual funding</span><span class="pill">Freedom to pause or revoke</span></div></div>
+        <div class="scope-line"><span class="eyebrow">Working scope</span><span class="pill">Existing personal customers</span><span class="pill">Sustainable current-account balance growth</span><span class="pill">12-week pilot</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="slide" aria-labelledby="s2-title">
+    <div class="slide-inner">
+      <div class="topline"><span class="brand"><i class="brand-mark"></i>Customer selection</span><span class="page-no">02 / 08</span></div>
+        <header class="header"><div class="eyebrow">Segmentation</div><h2 class="title" id="s2-title">Prioritise the engagement-to-relationship gap</h2><p class="subtitle">High Chase use + room to deepen. Relationship depth spans balances, payments, salary and recurring commitments—not just primary-bank status.</p></header>
+      <div class="body segment-layout">
+        <div class="matrix-wrap" role="img" aria-label="Customer matrix: current Chase engagement increases from low at the bottom to high at the top. Depth of the Chase relationship increases from low on the left to high on the right. Active secondary-account customers are prioritised for discovery.">
+          <div class="axis-y">Current Chase engagement</div>
+          <span class="axis-y-level axis-y-high">High</span><span class="axis-y-level axis-y-low">Low</span>
+          <div class="matrix">
+            <div class="quad target"><div><div class="qtitle">Active secondary-account customers</div><div class="qsub">High Chase use; primary everyday relationship elsewhere</div></div><span class="qchip">Priority for discovery</span></div>
+            <div class="quad"><div><div class="qtitle">Primary Chase customers</div><div class="qsub">Salary, bills and everyday liquidity with Chase</div></div><span class="qchip">Retain &amp; expand</span></div>
+            <div class="quad"><div><div class="qtitle">Occasional users</div><div class="qsub">Situational app and card use</div></div><span class="qchip">Activation opportunity</span></div>
+            <div class="quad"><div><div class="qtitle">Savings-led customers</div><div class="qsub">Low daily use; meaningful product-specific balance relationship</div></div><span class="qchip">Saver-led relationship</span></div>
+          </div>
+          <div class="axis-x"><span>Lower relationship depth</span><strong>Depth of Chase relationship</strong><span>Higher relationship depth</span></div>
+        </div>
+        <aside class="matrix-rationale">
+          <div class="heading">Why prioritise this segment?</div>
+          <div class="reason"><span class="check">✓</span><span><strong>Demonstrated engagement</strong><br><span class="muted">Already chooses Chase for everyday spending.</span></span></div>
+          <div class="reason"><span class="check">✓</span><span><strong>Relationship headroom</strong><br><span class="muted">Salary and key bills remain elsewhere.</span></span></div>
+          <div class="reason"><span class="check">✓</span><span><strong>Observable relationship gap</strong><br><span class="muted">High Chase usage has not converted into a primary relationship.</span></span></div>
+          <div class="reason"><span class="check">✓</span><span><strong>Research access</strong><br><span class="muted">Identify and invite through existing behaviour.</span></span></div>
+          <span class="pill violet">Hypothesis to validate · not proof of product fit</span>
+        </aside>
+      </div>
+      <div class="takeaway"><span class="label">Selection logic</span><span>High existing usage plus relationship headroom makes active secondary-account customers the priority segment for discovery.</span></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-labelledby="s3-title">
+    <div class="slide-inner">
+      <div class="topline"><span class="brand"><i class="brand-mark"></i>Customer problem</span><span class="page-no">03 / 08</span></div>
+      <header class="header"><div class="eyebrow">Illustrative persona · hypothesis to validate</div><h2 class="title" id="s3-title">Emma has money; liquidity is fragmented</h2><p class="subtitle">Manual liquidity management is one hypothesis to test with customers.</p></header>
+      <div class="body emma-layout">
+        <aside class="emma-card">
+          <svg class="emma-art" viewBox="0 0 300 330" role="img" aria-labelledby="emma-title emma-desc">
+            <title id="emma-title">Illustration of Emma</title><desc id="emma-desc">A friendly editorial-style illustration of a London professional checking her phone with mild concern.</desc>
+            <ellipse cx="150" cy="311" rx="104" ry="12" fill="#9cb3c4" opacity=".18"/>
+            <path d="M55 298c5-61 30-95 95-98 68-3 99 36 105 98v13H55z" fill="#0b3158"/>
+            <path d="M122 199h56v47c-13 15-43 16-56 0z" fill="#efbd9e"/>
+            <path d="M62 150c-7-69 28-120 87-121 62-1 103 44 94 125-5 49-19 91-49 108-22 12-77 9-101-11-25-22-26-58-31-101z" fill="#b88959"/>
+            <path d="M81 130c-1-50 20-88 65-92 51-5 81 27 78 76-3 48-14 91-39 108-23 16-65 14-85-4-17-16-19-55-19-88z" fill="#f4c9aa"/>
+            <path d="M77 130c-17-44-3-111 53-132 44-16 104 7 117 58 5 19 1 50-4 71-8-21-18-39-31-49-28 18-64 23-103 17-8 18-12 42-13 65-11-4-16-15-19-30z" fill="#c99b65"/>
+            <path d="M80 120c5-49 12-86 51-106-17 26-16 47-14 66-17 25-21 72-18 109-13-10-21-33-19-69z" fill="#d6ad77"/>
+            <path d="M211 100c10 35 12 75 6 106-4 21-14 34-26 42 20-35 23-102 20-148z" fill="#b88959"/>
+            <path d="M103 132c8-7 19-7 27 0" fill="none" stroke="#6a4e3d" stroke-width="4" stroke-linecap="round"/>
+            <path d="M167 132c8-7 20-7 28 0" fill="none" stroke="#6a4e3d" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="119" cy="151" rx="5" ry="6" fill="#344458"/><ellipse cx="181" cy="151" rx="5" ry="6" fill="#344458"/>
+            <path d="M149 153c-5 13-7 23 2 25" fill="none" stroke="#d99a83" stroke-width="3" stroke-linecap="round"/>
+            <path d="M130 192c12-9 28-8 40 0" fill="none" stroke="#a95e65" stroke-width="4" stroke-linecap="round"/>
+            <path d="M64 274c18-27 38-42 61-45l25 30 24-30c24 5 44 20 63 45" fill="#16446e"/>
+            <path d="M125 229l25 30-19 28-30-45zM175 229l-25 30 20 28 28-45z" fill="#f6f8fb"/>
+            <rect x="205" y="215" width="42" height="67" rx="8" fill="#18304b" transform="rotate(8 205 215)"/>
+            <rect x="210" y="221" width="32" height="53" rx="4" fill="#dceff8" transform="rotate(8 210 221)"/>
+            <circle cx="226" cy="269" r="2" fill="#117aca"/>
+          </svg>
+          <div><div class="persona-name">Emma, 29</div><div class="persona-meta">Marketing manager · London<br>Salary paid into NatWest</div><span class="pill violet persona-tag">Illustrative persona</span></div>
+        </aside>
+        <div class="accounts-area">
+          <div class="account-head"><h3>Her money sits across three accounts</h3><span>£2,186 total liquidity</span></div>
+          <div class="accounts">
+            <article class="account"><div class="account-name">NatWest current account</div><div class="balance">£1,480</div><div class="role">Salary · rent · key bills</div></article>
+            <article class="account saver"><div class="account-name">Chase Easy Access Saver</div><div class="balance">£620</div><div class="role">Savings · protects a customer-chosen minimum</div></article>
+            <article class="account chase"><div class="account-name">Chase current account</div><div class="balance">£86</div><div class="role">Everyday spending</div></article>
+          </div>
+          <div class="core-tension"><span class="pill blue">Core tension</span><span><strong>Enough money overall,</strong> but repeated effort is required to keep Chase ready for everyday use.</span></div>
+          <div class="emma-quote"><span class="quote-label">Illustrative customer voice · validate</span><span>“I like using Chase, but I have to keep checking and moving money before I can rely on it.”</span></div>
+        </div>
+        <div class="mini-loop" aria-label="Current funding loop">
+          <span class="loop-step">Fund Chase</span><span class="loop-arrow">→</span><span class="loop-step">Spend</span><span class="loop-arrow">→</span><span class="loop-step">Balance falls</span><span class="loop-arrow">→</span><span class="loop-step">Check Easy Access Saver + NatWest</span><span class="loop-arrow">→</span><span class="loop-step">Calculate</span><span class="loop-arrow">→</span><span class="loop-return">Fund again ↺</span>
+        </div>
+      </div>
+      <div class="takeaway"><span class="label">Pain point hypothesis</span><span>Emma repeatedly coordinates money across her Chase current account, Easy Access Saver and NatWest to keep Chase ready for everyday use.</span></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-labelledby="s4-title">
+    <div class="slide-inner">
+      <div class="topline"><span class="brand"><i class="brand-mark"></i>Product concept</span><span class="page-no">04 / 08</span></div>
+      <header class="header"><div class="eyebrow">Customer-defined automation</div><h2 class="title" id="s4-title">Introducing Balance Autopilot</h2><p class="subtitle">Emma sets the boundaries once. Chase handles repeated top-ups within them.</p></header>
+      <div class="body product-layout">
+        <div class="product-panel">
+          <div class="panel-title"><span class="step-number">1</span>Emma sets the rules</div>
+          <div class="settings-card">
+            <div class="setting-row"><span>Top up below</span><strong>£150</strong></div>
+            <div class="setting-row"><span>Restore balance to</span><strong>£400</strong></div>
+            <div class="setting-row"><span>Funding order</span><strong>1 · Easy Access Saver<br>2 · NatWest ending 4821</strong></div>
+            <div class="setting-row"><span>Protected Saver floor</span><strong>£500</strong></div>
+            <div class="setting-row"><span>NatWest balance floor</span><strong>£1,000</strong></div>
+            <div class="setting-row"><span>External transfer limits</span><strong>£300 each<br>£800 / month</strong></div>
+            <div class="setting-row"><span>Notify me</span><strong>After every transfer</strong></div>
+          </div>
+          <div class="small">Customer-defined trigger · target · source order · source floors · transfer limits</div>
+        </div>
+        <div class="product-panel">
+          <div class="panel-title"><span class="step-number">2</span>Chase executes within them</div>
+          <div class="flow-panel">
+            <div class="flow-small">Balance falls to</div><div class="flow-balance">£86</div>
+            <div class="flow-small">After a payment · below Emma’s £150 trigger</div><div class="flow-arrow">↓</div>
+            <div class="flow-result">£314 top-up needed</div>
+            <div class="source-split"><div><span>Easy Access Saver</span><strong>£120</strong></div><div><span>NatWest</span><strong>£194</strong></div></div>
+            <div class="flow-arrow">↓</div><div class="flow-result">Balance restored to £400</div>
+          </div>
+        </div>
+        <div class="product-panel">
+          <div class="panel-title"><span class="step-number">3</span>Emma stays informed</div>
+          <div class="receipt">
+            <div class="receipt-brand"><span class="receipt-check">✓</span>Balance Autopilot update</div>
+            <div class="receipt-amount">£314 added</div>
+            <div class="receipt-line"><span>Easy Access Saver</span><strong>£120</strong></div>
+            <div class="receipt-line"><span>NatWest ···· 4821</span><strong>£194</strong></div>
+            <div class="receipt-line"><span>Monthly external limit left</span><strong>£606</strong></div>
+            <div class="receipt-balance"><span>Chase balance</span><strong>£400</strong></div>
+            <div class="receipt-actions"><span>View transfer details</span><span>Change rule</span></div>
+          </div>
+          <div class="small">Illustrative transfer · subject to available funds, account connectivity and authorised limits</div>
+        </div>
+      </div>
+      <div class="takeaway"><span class="label">Product idea</span><span>Automate the repeated movement of money; leave the financial decisions and boundaries with Emma.</span></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-labelledby="s5-title">
+    <div class="slide-inner">
+      <div class="topline"><span class="brand"><i class="brand-mark"></i>Customer outcome</span><span class="page-no">05 / 08</span></div>
+      <header class="header"><div class="eyebrow">Illustrative journey · same low-balance moment</div><h2 class="title" id="s5-title">From manual coordination to controlled automation</h2><p class="subtitle">Balance Autopilot reduces the repeated task and keeps each movement visible.</p></header>
+      <div class="body compare-layout">
+        <article class="compare-panel before">
+          <div class="compare-heading"><h3>Before · Emma manages each top-up</h3><span class="state">Manual</span></div>
+          <div class="compare-steps">
+            <div class="compare-step"><span class="n">01 · NOTICE</span><span class="t">Earlier spending leaves Chase balance at £86</span><span class="d">Dinner and a bill are still coming up.</span></div>
+            <div class="compare-step"><span class="n">02 · CHECK</span><span class="t">Open Easy Access Saver + NatWest</span><span class="d">Recall spending and check funds.</span></div>
+            <div class="compare-step"><span class="n">03 · ESTIMATE</span><span class="t">Estimate and transfer £200</span><span class="d">Emma chooses an approximate amount without a standing rule.</span></div>
+            <div class="compare-step"><span class="n">04 · PAY &amp; REPEAT</span><span class="t">Pay £112 dinner</span><span class="d">Recheck and recalculate later.</span></div>
+          </div>
+          <div class="compare-bottom"><span>Cross-app checks</span><strong>Repeated manual effort</strong></div>
+        </article>
+        <article class="compare-panel after">
+          <div class="compare-heading"><h3>With Balance Autopilot</h3><span class="state" style="color:#126c59">Rule-based</span></div>
+          <div class="compare-steps">
+            <div class="compare-step"><span class="n">01 · RULE ALREADY SET</span><span class="t">Below £150 → restore to £400</span><span class="d">Saver floor and transfer limits already chosen.</span></div>
+            <div class="compare-step"><span class="n">02 · TRIGGER</span><span class="t">Earlier spending leaves Chase balance at £86</span><span class="d">The rule checks available funds, permissions and limits.</span></div>
+            <div class="compare-step"><span class="n">03 · MOVE</span><span class="t">£314 added within Emma’s rules</span><span class="d">£120 Easy Access Saver + £194 NatWest.</span></div>
+            <div class="compare-step"><span class="n">04 · INFORM</span><span class="t">Emma receives the transfer record</span><span class="d">New balance £400; dinner leaves £288.</span></div>
+          </div>
+          <div class="compare-bottom"><span>One transparent transfer record</span><strong>Intervene by exception</strong></div>
+        </article>
+        <div class="compare-quote"><span><strong>Emma sets the rules once</strong> and can adjust, pause or revoke them at any time.</span><span class="pill">Illustrative outcome · no payment guarantee</span></div>
+      </div>
+      <div class="takeaway"><span class="label">Customer value</span><span>Less App switching and mental calculation, with transparent transfers inside customer-defined limits.</span></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-labelledby="s6-title">
+    <div class="slide-inner">
+      <div class="topline"><span class="brand"><i class="brand-mark"></i>Design brief</span><span class="page-no">06 / 08</span></div>
+      <header class="header"><div class="eyebrow">For the product designer</div><h2 class="title" id="s6-title">Make automation feel controlled, not invisible</h2><p class="subtitle">Design for clear consent, understandable rules and visible outcomes.</p></header>
+      <div class="body brief-layout">
+        <article class="brief-card target-user"><h3>Target user</h3><p><span class="strong">Emma · active secondary-account customer</span><br>Uses Chase often; primary liquidity remains elsewhere.</p></article>
+        <article class="brief-card problem"><h3>User problem</h3><p>Repeatedly coordinates Chase, Saver and NatWest to keep Chase ready.</p></article>
+        <article class="brief-card objective"><h3>Design objective</h3><p>Understand and set the rule <span class="strong">&lt;90 sec</span>; pause or revoke in <span class="strong">≤2 taps</span>.</p></article>
+        <article class="brief-card core"><h3>Setup &amp; management flow</h3><p>Discover → Understand → Configure → Review → Authorise → Manage or revoke</p></article>
+        <article class="brief-card feedback"><h3>Transfer feedback loop</h3><p>Trigger → Transfer → Transfer record → Activity history</p></article>
+        <article class="brief-card trust"><h3>Trust moments</h3><p>Explain ongoing permissions · preview every rule · identify each funding source · show completed, partial and failed transfers</p></article>
+        <article class="brief-card principles"><h3>Design principles</h3><div class="principle-list"><span>Control before convenience</span><span>Explain every movement</span><span>Intervene by exception</span><span>Accessible language</span><span>Pause anytime</span></div></article>
+        <article class="brief-card criteria"><h3>Proposed usability gates</h3><div class="criteria-list"><div><strong>≥80%</strong> correctly explain trigger, source and limits</div><div><strong>≥90%</strong> find pause or revoke without support</div><div><strong>0 critical</strong> misunderstandings in moderated usability testing</div><div><strong>No participant</strong> interprets this as overdraft or a payment guarantee</div></div><div class="criteria-note">Use percentages as release-readiness targets; in small moderated samples, assess task completion and critical misunderstandings.</div></article>
+      </div>
+      <div class="takeaway"><span class="label">Designer brief</span><span>Emma should know when money can move, where it can come from, how much can move and how to stop it.</span></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-labelledby="s7-title">
+    <div class="slide-inner">
+      <div class="topline"><span class="brand"><i class="brand-mark"></i>Business impact · pilot &amp; guardrails</span><span class="page-no">07 / 08</span></div>
+      <header class="header"><div class="eyebrow">Link the product back to the mission</div><h2 class="title" id="s7-title">Measure sustainable relationship growth</h2><p class="subtitle">Track balance growth alongside funding quality, repeated use and customer outcomes.</p></header>
+      <div class="body metrics-layout">
+        <div class="metric-tree">
+          <div class="primary-metric"><div><span>Primary outcome</span><br><strong>Incremental average daily current-account balance</strong></div><span>vs holdout</span></div>
+          <div class="mission-metrics">
+            <article class="metric-column"><h3>Grow</h3><div class="metric-main">More everyday liquidity in Chase</div><ul><li>Net external inflows</li><li>External funds retained after 7 and 30 days</li><li>Debit-card payment volume</li></ul></article>
+            <article class="metric-column"><h3>Engage</h3><div class="metric-main">Useful automation across pay cycles</div><ul><li>Active funding rules</li><li>Repeat use across pay cycles</li><li>Manual top-ups avoided per active customer</li></ul></article>
+            <article class="metric-column"><h3>Deepen</h3><div class="metric-main">Broader everyday relationship</div><ul><li>Salary / partial salary inflow</li><li>Direct Debits and card-spend share</li><li>Retention and product use</li></ul></article>
+          </div>
+          <div class="guardrail-strip"><strong>Customer and execution guardrails</strong><div class="guardrail-items"><span>Unexpected / duplicate transfers</span><span>Failed or partial top-ups</span><span>External bill failures / floor breaches</span><span>Top-up execution success rate</span><span>Complaints / mandate revocations</span></div></div>
+          <div class="source-measure">Separate balance sources: <strong>net external inflows</strong> vs <strong>internal Easy Access Saver transfers</strong>. Internal transfers change account mix, not total Chase funding.</div>
+        </div>
+        <aside class="pilot-card">
+          <h3>12-week randomised invitation pilot</h3>
+          <div class="pilot-timeline">
+            <div class="pilot-step"><span class="dot">1</span><span><strong>Source-specific eligibility</strong><span><b>Saver MVP:</b> active secondary users + Chase current and Easy Access Saver + repeat internal transfers.</span><span><b>External pilot:</b> active secondary users + repeat transfers from the same-name external account; no Chase salary inflow identified.</span></span></div>
+            <div class="pilot-step"><span class="dot">2</span><span><strong>Randomised invitation</strong><span>Treatment invitation vs holdout; measure intention-to-treat.</span></span></div>
+            <div class="pilot-step"><span class="dot">3</span><span><strong>Three pay cycles</strong><span>Track balances, sources, reliability and customer effort.</span></span></div>
+            <div class="pilot-step"><span class="dot">4</span><span><strong>Scale decision</strong><span>Review balance lift and guardrails before expanding.</span></span></div>
+          </div>
+          <div class="test-box"><strong>Customer outcome:</strong> fewer manual top-ups and cross-App actions. Track top-ups avoided per active customer alongside understanding and control.</div>
+        </aside>
+      </div>
+      <div class="takeaway"><span class="label">Mission link</span><span>Grow through retained liquidity · Engage through useful automation · Deepen through salary and recurring-payment relationships.</span></div>
+    </div>
+  </section>
+
+  <section class="slide" aria-labelledby="s8-title">
+    <div class="slide-inner">
+      <div class="topline"><span class="brand"><i class="brand-mark"></i>Risk, trade-offs &amp; roadmap</span><span class="page-no">08 / 08</span></div>
+      <header class="header"><div class="eyebrow">Build trust before scale</div><h2 class="title" id="s8-title">Scale only when growth and customer outcomes move together</h2><p class="subtitle">Bound the transfer, make failure visible and expand the funding model in stages.</p></header>
+      <div class="body risk-layout">
+        <div class="risk-stack">
+          <article class="risk-card"><h3>External-account harm</h3><p>A top-up could leave too little for bills elsewhere.<span class="control">Control · customer-set external balance floor + per-transfer and monthly caps</span></p></article>
+          <article class="risk-card"><h3>Execution failure</h3><p>Source unavailable, stale balance or failed transfer.<span class="control">Control · recheck, finite retries, clear fallback</span></p></article>
+          <article class="risk-card"><h3>Duplicate or wrong movement</h3><p>Repeated triggers or changed rules could cause errors.<span class="control">Control · idempotency, rule version and audit trail</span></p></article>
+          <article class="risk-card"><h3>Misunderstanding or excessive idle balance</h3><p>Customer assumes payment cover or holds more than needed at 0%.<span class="control">Control · plain language · customer-chosen target · Saver option · idle-balance monitoring</span></p></article>
+          <div class="tradeoffs"><span class="tradeoff">Convenience ↔ control</span><span class="tradeoff">Balance ↔ interest</span><span class="tradeoff">Automation ↔ visibility</span><span class="tradeoff">Speed ↔ trust</span></div>
+          <div class="sources">Sources · Chase UK current-account terms · FCA payment-initiation guidance · Open Banking VRP standards</div>
+        </div>
+        <div class="roadmap">
+          <h3>Phased delivery</h3>
+          <div class="roadmap-track">
+            <div class="phase"><span class="phase-dot"></span><div><strong>0 · Discover</strong><span>Validate need, consent and technical capability.<span class="phase-gate">Gate · problem and consent validated</span></span></div></div>
+            <div class="phase"><span class="phase-dot"></span><div><strong>1 · Saver MVP</strong><span>One selected Chase Easy Access Saver · trigger/target · floor · history · pause.<span class="phase-gate">Gate · zero duplicates; acceptable trust</span></span></div></div>
+            <div class="phase"><span class="phase-dot"></span><div><strong>2 · External pilot</strong><span>Same-name linked account · permission · low caps · 5–10% of eligible base vs holdout.<span class="phase-gate">Gate · reliable execution; no rise in harm</span></span></div></div>
+            <div class="phase"><span class="phase-dot"></span><div><strong>3 · Scale</strong><span>Broaden sources only after pilot evidence.<span class="phase-gate">Gate · reliability and customer outcomes pass</span></span></div></div>
+          </div>
+          <div class="gate">Scale only when balance growth, effort reduction, transfer reliability and customer trust improve together.</div>
+        </div>
+      </div>
+      <div class="takeaway"><span class="label">Decision rule</span><span>Protect external liquidity, preserve customer control and monitor excess idle balances before expanding automation.</span></div>
+    </div>
+  </section>
+</main>
+<div class="nav" aria-label="Slide navigation">
+  <button class="nav-btn" id="prev" type="button" aria-label="Previous slide">‹</button>
+  <div class="nav-center"><div class="progress" aria-hidden="true"><span id="progress-fill"></span></div><span class="counter" id="counter">1 / 8</span><div class="dots" id="dots" aria-label="Choose slide"></div></div>
+  <button class="nav-btn" id="next" type="button" aria-label="Next slide">›</button>
+</div>
+<div class="live" id="announce" aria-live="polite">Slide 1 of 8</div>
+<script>
+(() => {
+  const rail = document.getElementById('deck');
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const counter = document.getElementById('counter');
+  const fill = document.getElementById('progress-fill');
+  const live = document.getElementById('announce');
+  const dots = document.getElementById('dots');
+  let active = 0;
+  let frame = 0;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  slides.forEach((slide, index) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'dot-btn';
+    b.setAttribute('aria-label', `Go to slide ${index + 1}`);
+    b.addEventListener('click', () => go(index));
+    dots.appendChild(b);
+  });
+  const dotButtons = Array.from(dots.querySelectorAll('button'));
+  function go(index) {
+    const nextIndex = Math.max(0, Math.min(slides.length - 1, index));
+    slides[nextIndex].scrollIntoView({behavior: reduced ? 'auto' : 'smooth', block: 'nearest', inline: 'start'});
+    setActive(nextIndex);
+  }
+  function setActive(index) {
+    active = index;
+    counter.textContent = `${index + 1} / ${slides.length}`;
+    fill.style.width = `${((index + 1) / slides.length) * 100}%`;
+    live.textContent = `Slide ${index + 1} of ${slides.length}`;
+    dotButtons.forEach((button, i) => {
+      if (i === index) button.setAttribute('aria-current', 'true');
+      else button.removeAttribute('aria-current');
+    });
+    document.getElementById('prev').disabled = index === 0;
+    document.getElementById('next').disabled = index === slides.length - 1;
+  }
+  rail.addEventListener('scroll', () => {
+    if (frame) cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const index = Math.max(0, Math.min(slides.length - 1, Math.round(rail.scrollLeft / rail.clientWidth)));
+      if (index !== active) setActive(index);
+    });
+  }, {passive:true});
+  document.getElementById('prev').addEventListener('click', () => go(active - 1));
+  document.getElementById('next').addEventListener('click', () => go(active + 1));
+  document.addEventListener('keydown', event => {
+    if (event.target && /INPUT|TEXTAREA|SELECT/.test(event.target.tagName)) return;
+    if (event.key === 'ArrowRight' || event.key === 'PageDown' || event.key === ' ') { event.preventDefault(); go(active + 1); }
+    if (event.key === 'ArrowLeft' || event.key === 'PageUp') { event.preventDefault(); go(active - 1); }
+    if (event.key === 'Home') { event.preventDefault(); go(0); }
+    if (event.key === 'End') { event.preventDefault(); go(slides.length - 1); }
+    if (event.key.toLowerCase() === 'f') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+      else document.exitFullscreen?.();
+    }
+  });
+  window.addEventListener('resize', () => go(active));
+  setActive(0);
+})();
+</script>
+</body>
+</html>
