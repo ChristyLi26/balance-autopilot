@@ -4,7 +4,8 @@
 
 **Customer-Controlled Balance Automation | Product Strategy | MVP Design | Success Metrics**
 
-（[View Interactive Case Study](([https://christyli26.github.io/balance-autopilot/](https://christyli26.github.io/balance-autopilot/))))
+[View Interactive Case Study](https://christyli26.github.io/balance-autopilot/)
+
 
 > **How might a digital bank help customers keep their spending account ready for everyday use, without repeated manual top-ups or losing control over their money?**
 
@@ -219,7 +220,8 @@ Customer demand, technical feasibility, transfer capabilities, regulatory requir
 
 ## 9. Project Materials
 
-- **[Interactive Case Study]([https://github.com/ChristyLi26/balance-autopilot](https://christyli26.github.io/balance-autopilot/))** — Explore the product concept, user journey, MVP strategy and measurement framework.
+- **[Interactive Case Study](https://christyli26.github.io/balance-autopilot/)
+** — Explore the product concept, user journey, MVP strategy and measurement framework.
 - **[Source HTML](index.html)** — View the source file for the interactive presentation.
 
 ---
